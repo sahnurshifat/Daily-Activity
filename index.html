@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Daily Activity Tracker</title>
+<meta name="description" content="An offline-first daily checklist, activity log and reminders app. No account, no internet, no tracking.">
+<meta name="theme-color" content="#3E7C6B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181F" media="(prefers-color-scheme: dark)">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Tracker">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="./css/styles.css">
+
+<script>
+  // Apply theme before first paint to avoid a flash of the wrong theme.
+  (function () {
+    try {
+      var pref = localStorage.getItem('dat_theme_preference') || 'system';
+      var effective = pref === 'system'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : pref;
+      if (effective === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<noscript>Daily Activity Tracker requires JavaScript to run.</noscript>
+
+<div id="app"></div>
+
+<script src="./js/vendor/jspdf.umd.min.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
